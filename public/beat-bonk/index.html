@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>BEAT BONK! — Michi vs. El Ritmo</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M12 22 L16 6 L28 16 Q32 15 36 16 L48 6 L52 22 C58 30 56 44 32 58 C8 44 6 30 12 22 Z' fill='%23ff2a85' stroke='%2312081f' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='30' r='3.5' fill='%23fff6ff'/%3E%3Ccircle cx='40' cy='30' r='3.5' fill='%23fff6ff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <div id="viewport-stage">
+      <!-- Virtual 1280x720 Game Canvas -->
+      <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+      <!-- ================================================================ -->
+      <!-- 1. LOBBY: MAIN HUB & PLAY SETUP OVERLAY                          -->
+      <!-- ================================================================ -->
+      <section id="screen-lobby" class="ui-layer active" aria-label="Menú Principal">
+        <!-- 1A. TITLE HUB VIEW -->
+        <div id="lobby-view-hub" class="hub-stage">
+          <div class="hero-logo-stage">
+            <div class="hero-burst" aria-hidden="true"></div>
+            <div class="hero-kicker">★ RHYTHM BATTER ARCADE ★</div>
+            <h1 class="game-logo-remix" aria-label="BEAT BONK!">
+              <span class="logo-word-beat">BEAT</span>
+              <span class="logo-word-bonk">BONK<span class="logo-bang">!</span></span>
+            </h1>
+            <div class="hero-tagline">BATEA AL COMPÁS · REVIENTA LA PIÑATA · SUBE TU PROPIO MP3</div>
+          </div>
+
+          <div class="hub-menu-panel">
+            <button id="btn-hub-play" type="button" class="arcade-btn btn-pink hub-btn-primary">
+              ▶ ¡JUGAR CON TU MP3!
+            </button>
+            <div class="hub-btn-grid hub-btn-grid-2x2">
+              <button id="btn-play-demo" type="button" class="arcade-btn btn-cyan hub-btn-sub">
+                ⚡ CANCIÓN DEMO
+              </button>
+              <button id="btn-play-tutorial" type="button" class="arcade-btn btn-green hub-btn-sub">
+                🎓 TUTORIAL
+              </button>
+              <button id="btn-play-metronome" type="button" class="arcade-btn btn-yellow hub-btn-sub">
+                🧪 TEST (60 BPM)
+              </button>
+              <button id="btn-open-options" type="button" class="arcade-btn btn-purple hub-btn-sub">
+                ⚙️ OPCIONES
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1B. PLAY SETUP VIEW (SONG, DIFFICULTY, CHARACTER / WEAPON / THEME CAROUSELS) -->
+        <div id="lobby-view-play" class="lobby-card play-setup-card hidden">
+          <header class="play-setup-header">
+            <button id="btn-play-back" type="button" class="arcade-btn btn-yellow play-back-btn">
+              ← MENÚ
+            </button>
+            <div class="play-mini-title">
+              <span class="mini-beat">BEAT</span><span class="mini-bonk">BONK!</span>
+              <span class="play-setup-sub">ELIGE PISTA Y EQUIPO</span>
+            </div>
+            <button id="btn-play-options" type="button" class="arcade-btn btn-purple play-back-btn">
+              ⚙️ OPCIONES
+            </button>
+          </header>
+
+          <div class="play-setup-grid">
+            <!-- Left Column: Track Card, Unified Match Settings & Hero Launch CTA -->
+            <div class="lobby-col-main">
+              <!-- Unified Track Selector Card -->
+              <div class="setup-section-card track-section-card">
+                <div class="setup-section-head">
+                  <span class="setup-section-title">🎵 1. ELIGE TU CANCIÓN</span>
+                  <div class="track-badges">
+                    <span class="limit-badge">⏱ Máx 10:00</span>
+                    <span class="format-badge">MP3 / AUDIO</span>
+                  </div>
+                </div>
+
+                <!-- Drag & Drop MP3 Zone -->
+                <div id="mp3-dropzone" class="mp3-dropzone setup-dropzone" role="button" tabindex="0" aria-label="Subir archivo MP3">
+                  <input id="mp3-file-input" type="file" accept=".mp3,audio/mpeg,audio/*" hidden />
+                  <div class="dropzone-inline">
+                    <span class="dropzone-icon">🎧</span>
+                    <div class="dropzone-copy">
+                      <div class="dropzone-title">ARRASTRA TU .MP3 AQUÍ</div>
+                      <div class="dropzone-sub">o haz clic para elegir una canción de tu PC</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Error Banner -->
+                <div id="lobby-error-banner" class="error-banner hidden" role="alert">
+                  <span class="error-icon">⚠️</span>
+                  <span id="lobby-error-text">Error al cargar el archivo.</span>
+                </div>
+
+                <!-- Selected Custom MP3 + Best Record Strip -->
+                <div class="track-status-row">
+                  <div id="selected-file-card" class="selected-file-strip hidden">
+                    <span class="music-disc-icon">💿</span>
+                    <div class="selected-file-meta">
+                      <div class="selected-file-label">PISTA LISTA</div>
+                      <div id="selected-file-name" class="selected-file-name">cancion.mp3</div>
+                    </div>
+                  </div>
+
+                  <div id="lobby-best-badge" class="best-record-badge compact-record-badge">
+                    <span class="best-crown">🏆</span>
+                    <div class="best-meta">
+                      <span id="lobby-best-label" class="best-label">RÉCORD</span>
+                      <span id="lobby-best-value" class="best-value">SIN RÉCORD</span>
+                    </div>
+                    <span id="lobby-best-rank" class="mini-rank-pill hidden">S</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Unified Match Modifiers Card (Difficulty + Hardcore + Remix + BPM) -->
+              <div class="setup-section-card modifiers-section-card">
+                <div class="setup-section-head">
+                  <span class="setup-section-title">🎚️ 2. AJUSTES DE PARTIDA</span>
+                  <strong id="val-difficulty" class="diff-val diff-medium">Medio</strong>
+                </div>
+
+                <div class="difficulty-row-clean" title="Ajusta la cantidad de enemigos, obstáculos y combos de láseres">
+                  <input id="slider-difficulty" class="difficulty-range" type="range" min="0" max="2" step="1" value="1" aria-label="Dificultad" />
+                  <div class="difficulty-ticks">
+                    <span>Fácil (1 láser)</span>
+                    <span>Medio (≤2 láseres)</span>
+                    <span>Difícil (≤3 láseres)</span>
+                  </div>
+                </div>
+
+                <div class="modifiers-grid-3">
+                  <label class="mod-tile remix-toggle" for="chk-hardcore-mode" title="Los enemigos se mueven y atacan al DOBLE de velocidad">
+                    <input id="chk-hardcore-mode" type="checkbox" />
+                    <span class="remix-box"></span>
+                    <span class="remix-text mod-hardcore">💀 Hardcore <small>(2x)</small></span>
+                  </label>
+
+                  <label class="mod-tile remix-toggle" for="chk-remix-mode" title="Genera una distribución nueva de enemigos y obstáculos con la misma canción">
+                    <input id="chk-remix-mode" type="checkbox" />
+                    <span class="remix-box"></span>
+                    <span class="remix-text">🎲 Remix</span>
+                  </label>
+
+                  <div class="mod-tile bpm-manual-box" title="Deja vacío para detección automática, o introduce el BPM exacto (40-260)">
+                    <label class="bpm-manual-label" for="input-manual-bpm">🥁 BPM</label>
+                    <input id="input-manual-bpm" class="bpm-manual-input" type="number" min="40" max="260" step="0.5" placeholder="Auto" />
+                    <button id="btn-clear-bpm" type="button" class="bpm-clear-btn hidden" title="Volver a BPM automático">AUTO</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Hero Primary Launch CTA -->
+              <button id="btn-start-mp3" type="button" class="arcade-btn btn-pink play-launch-cta is-waiting">
+                ▶ ¡A BATEAR!
+              </button>
+            </div>
+
+            <!-- Right Column: Visual Carousel Selectors (Character w/ Bonus, Weapon, Theme) -->
+            <div class="lobby-col-custom">
+              <!-- Character Selector (Face Canvas + Bonus Description!) -->
+              <div class="carousel-card carousel-card-char">
+                <div class="carousel-kicker">🐾 PERSONAJE</div>
+                <div class="carousel-body">
+                  <button id="btn-char-prev" type="button" class="carousel-arrow" aria-label="Personaje anterior">◀</button>
+                  <div class="carousel-center">
+                    <canvas id="preview-character" class="preview-canvas preview-face" width="112" height="112"></canvas>
+                    <div id="val-character-name" class="carousel-name">Gato Michi</div>
+                  </div>
+                  <button id="btn-char-next" type="button" class="carousel-arrow" aria-label="Siguiente personaje">▶</button>
+                </div>
+                <div id="val-character-bonus" class="character-bonus-pill">
+                  🌀 Giro Miau con +24% rango y carga un 35% más rápida
+                </div>
+              </div>
+
+              <!-- Weapon & Scenario Selectors (No descriptions, crisp previews!) -->
+              <div class="carousel-pair-row">
+                <div class="carousel-card">
+                  <div class="carousel-kicker">🏏 ARMA</div>
+                  <div class="carousel-body">
+                    <button id="btn-weapon-prev" type="button" class="carousel-arrow" aria-label="Arma anterior">◀</button>
+                    <div class="carousel-center">
+                      <canvas id="preview-weapon" class="preview-canvas preview-item" width="96" height="84"></canvas>
+                      <div id="val-weapon-name" class="carousel-name">Bate Neón</div>
+                    </div>
+                    <button id="btn-weapon-next" type="button" class="carousel-arrow" aria-label="Siguiente arma">▶</button>
+                  </div>
+                </div>
+
+                <div class="carousel-card">
+                  <div class="carousel-kicker">🌎 ESCENARIO</div>
+                  <div class="carousel-body">
+                    <button id="btn-theme-prev" type="button" class="carousel-arrow" aria-label="Escenario anterior">◀</button>
+                    <div class="carousel-center">
+                      <canvas id="preview-theme" class="preview-canvas preview-bg" width="116" height="84"></canvas>
+                      <div id="val-theme-name" class="carousel-name">Ciudad Neón</div>
+                    </div>
+                    <button id="btn-theme-next" type="button" class="carousel-arrow" aria-label="Siguiente escenario">▶</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 2. LOADING / AUDIO ANALYSIS OVERLAY                              -->
+      <!-- ================================================================ -->
+      <section id="screen-loading" class="ui-layer hidden" aria-label="Analizando Canción">
+        <div class="modal-card loading-card">
+          <div class="vinyl-spinner" aria-hidden="true">
+            <div class="vinyl-core">🐾</div>
+          </div>
+          <h2 class="modal-title">AFINANDO EL BATE...</h2>
+          <p id="loading-label" class="loading-label">Analizando bombos, cajas y energía del MP3...</p>
+          <div class="loading-bar-track">
+            <div id="loading-bar-fill" class="loading-bar-fill" style="width: 15%"></div>
+          </div>
+          <div id="loading-pct" class="loading-pct">15%</div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 3. IN-GAME HUD OVERLAY                                           -->
+      <!-- ================================================================ -->
+      <section id="screen-hud" class="ui-layer hud-layer hidden" aria-label="HUD de Juego">
+        <div class="hud-top-bar">
+          <!-- Left: 5 SVG Cat-Hearts + Noise Wall Warning -->
+          <div class="hud-left">
+            <div id="hud-hearts" class="hud-hearts" aria-label="Vidas de Michi"></div>
+            <div id="hud-danger-pill" class="hud-danger-pill hidden">
+              ⚡ ¡MURO DE RUIDO CERCA! &gt;&gt;
+            </div>
+          </div>
+
+          <!-- Center: Song Progress Track (Running Kitty -> Star Piñata Goal) -->
+          <div class="hud-center">
+            <div class="song-meta-row">
+              <span id="hud-song-title" class="hud-song-title">Demo Synthwave</span>
+              <span id="hud-bpm" class="hud-bpm-pill">128 BPM</span>
+              <span id="hud-time" class="hud-time">0:00 / 1:08</span>
+            </div>
+            <div class="song-progress-wrap">
+              <div class="song-progress-track">
+                <div id="hud-progress-fill" class="song-progress-fill" style="width: 0%"></div>
+                <div id="hud-kitty-runner" class="song-kitty-runner" style="left: 0%" title="Michi">🐱</div>
+              </div>
+              <div class="song-pinata-goal" title="¡Meta Piñata!">🪅</div>
+            </div>
+          </div>
+
+          <!-- Right: Score, Skewed Combo Sticker + Fuse Bar, Fever Badge & Pause -->
+          <div class="hud-right">
+            <div class="score-pause-row">
+              <div class="score-box">
+                <span class="score-kicker">SCORE</span>
+                <span id="hud-score" class="hud-score-num">000,000</span>
+              </div>
+              <button id="btn-hud-pause" type="button" class="arcade-btn btn-icon" title="Pausar (ESC / P)">
+                ⏸
+              </button>
+            </div>
+
+            <div id="hud-combo-box" class="combo-sticker hidden">
+              <div class="combo-top">
+                <span id="hud-combo-count" class="combo-count">0x</span>
+                <span class="combo-word">COMBO!</span>
+              </div>
+              <div class="combo-fuse-track">
+                <div id="hud-combo-fuse" class="combo-fuse-fill" style="width: 100%"></div>
+              </div>
+            </div>
+
+            <div id="hud-fever-badge" class="fever-badge hidden">
+              🔥 FEVER!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 4. PAUSE OVERLAY                                                 -->
+      <!-- ================================================================ -->
+      <section id="screen-pause" class="ui-layer modal-backdrop hidden" aria-label="Juego en Pausa">
+        <div class="modal-card pause-card">
+          <span class="pill-kicker">⏸ RITMO EN PAUSA</span>
+          <h2 class="modal-title">¡TIEMPO FUERA!</h2>
+          <p id="pause-song-title" class="modal-sub">Canción en curso</p>
+
+          <div class="pause-sliders">
+            <div class="slider-row">
+              <label for="pause-music-vol">🎵 Música</label>
+              <input id="pause-music-vol" type="range" min="0" max="100" value="85" />
+              <span id="pause-val-music" class="slider-val">85%</span>
+            </div>
+            <div class="slider-row">
+              <label for="pause-sfx-vol">🏏 Efectos</label>
+              <input id="pause-sfx-vol" type="range" min="0" max="100" value="90" />
+              <span id="pause-val-sfx" class="slider-val">90%</span>
+            </div>
+            <div class="slider-row" style="justify-content:center; margin-top:4px;">
+              <button id="btn-pause-aim-mode" type="button" class="aim-mode-btn">
+                🎯 Apunte: <strong id="pause-val-aim-mode">Ratón 360°</strong>
+              </button>
+            </div>
+          </div>
+
+          <div class="pause-controls-mini">
+            <span><kbd>A</kbd><kbd>D</kbd> Mover</span>
+            <span><kbd>W</kbd> Arriba</span>
+            <span><kbd>S</kbd> Deslizar/Pogo</span>
+            <span><kbd>ESPACIO</kbd> Saltar</span>
+            <span><kbd>CLICK</kbd> Batear</span>
+          </div>
+
+          <div class="modal-actions-col">
+            <button id="btn-pause-resume" type="button" class="arcade-btn btn-cyan btn-lg">
+              ▶ CONTINUAR
+            </button>
+            <div class="modal-actions-row">
+              <button id="btn-pause-retry" type="button" class="arcade-btn btn-yellow">
+                🔄 REINTENTAR
+              </button>
+              <button id="btn-pause-menu" type="button" class="arcade-btn btn-pink">
+                🎵 CAMBIAR CANCIÓN
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 5. GAME OVER OVERLAY                                             -->
+      <!-- ================================================================ -->
+      <section id="screen-gameover" class="ui-layer modal-backdrop hidden" aria-label="Fin del Juego">
+        <div class="modal-card gameover-card">
+          <div id="gameover-cause-badge" class="cause-badge cause-lives">
+            💔 ¡TE QUEDASTE SIN VIDAS!
+          </div>
+          <h2 class="modal-title gameover-title">¡BONKEADO!</h2>
+          <p id="gameover-desc" class="gameover-desc">
+            Perdiste tus 5 corazones Michi. ¡Batea a los enemigos al compás antes de que te alcancen!
+          </p>
+
+          <div class="gameover-stats-strip">
+            <div class="go-stat">
+              <span class="go-stat-label">PUNTAJE</span>
+              <span id="go-score" class="go-stat-val">0</span>
+            </div>
+            <div class="go-stat">
+              <span class="go-stat-label">COMBO MÁX</span>
+              <span id="go-combo" class="go-stat-val">0x</span>
+            </div>
+            <div class="go-stat">
+              <span class="go-stat-label">PROGRESO</span>
+              <span id="go-progress" class="go-stat-val">0%</span>
+            </div>
+          </div>
+
+          <div class="modal-actions-row">
+            <button id="btn-gameover-retry" type="button" class="arcade-btn btn-yellow btn-lg">
+              🔄 REINTENTAR (R)
+            </button>
+            <button id="btn-gameover-menu" type="button" class="arcade-btn btn-cyan btn-lg">
+              🎵 CAMBIAR CANCIÓN
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 6. VICTORY CELEBRATION RESULTS OVERLAY                           -->
+      <!-- ================================================================ -->
+      <section id="screen-victory" class="ui-layer modal-backdrop hidden" aria-label="Resultados de Victoria">
+        <div class="modal-card victory-card">
+          <header class="victory-header">
+            <span class="pill-kicker pill-gold">🎉 ¡PIÑATA REVENTADA! ¡HOMERUN FINAL! 🎉</span>
+            <h2 class="modal-title victory-title">¡VICTORIA RITMO!</h2>
+            <div id="victory-song-title" class="victory-song-name">Demo Synthwave</div>
+          </header>
+
+          <div class="victory-body">
+            <!-- Score Breakdown Table -->
+            <div class="breakdown-panel">
+              <div class="breakdown-row">
+                <span class="bd-label">💖 Vidas Restantes</span>
+                <span id="vic-lives" class="bd-val">5 / 5 (+5,000)</span>
+              </div>
+              <div class="breakdown-row">
+                <span class="bd-label">🏏 Enemigos Bateados</span>
+                <span id="vic-enemies" class="bd-val">0</span>
+              </div>
+              <div class="breakdown-row">
+                <span class="bd-label">🎱 Carambolas (Dominó)</span>
+                <span id="vic-carambolas" class="bd-val">0</span>
+              </div>
+              <div class="breakdown-row">
+                <span class="bd-label">★ Perfect Beats</span>
+                <span id="vic-perfects" class="bd-val">0</span>
+              </div>
+              <div class="breakdown-row">
+                <span class="bd-label">🔥 Combo Máximo</span>
+                <span id="vic-max-combo" class="bd-val">0x</span>
+              </div>
+              <div id="vic-nodamage-row" class="breakdown-row highlight-row">
+                <span class="bd-label">✨ Bonus Sin Daño</span>
+                <span id="vic-nodamage" class="bd-val">+2,500</span>
+              </div>
+
+              <div class="breakdown-total-row">
+                <div class="total-left">
+                  <span class="total-label">PUNTAJE TOTAL</span>
+                  <span id="vic-new-record" class="new-record-sticker hidden">★ ¡NUEVO RÉCORD! ★</span>
+                </div>
+                <span id="vic-total-score" class="total-score-num">0</span>
+              </div>
+            </div>
+
+            <!-- Giant Stamped Comic Rank Column -->
+            <div class="rank-stamp-panel">
+              <div class="rank-caption">RANGO FINAL</div>
+              <div id="vic-rank-stamp" class="rank-stamp rank-s">S</div>
+              <div id="vic-rank-quip" class="rank-quip">¡REY DEL BATE NEÓN!</div>
+            </div>
+          </div>
+
+          <div class="modal-actions-row victory-actions">
+            <button id="btn-vic-retry" type="button" class="arcade-btn btn-cyan btn-lg">
+              🔄 REPETIR
+            </button>
+            <button id="btn-vic-remix" type="button" class="arcade-btn btn-yellow btn-lg">
+              🎲 REMIX
+            </button>
+            <button id="btn-vic-menu" type="button" class="arcade-btn btn-pink btn-lg">
+              🎵 OTRO MP3
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================ -->
+      <!-- 7. OPTIONS MODAL (CONTROLS, SOUND, BEAT TRACKER & CALIBRATION)   -->
+      <!-- ================================================================ -->
+      <section id="screen-options" class="ui-layer modal-backdrop hidden" aria-label="Opciones">
+        <div class="modal-card options-card" style="max-width:740px; overflow-y:auto;">
+          <h2 class="modal-title" style="color:#00f0ff;">⚙️ OPCIONES</h2>
+          <p class="modal-sub" style="margin-bottom:12px;">Configura controles (ratón o portátil 8-Dir), volumen, calibración y motor rítmico.</p>
+
+          <div class="options-two-col">
+            <!-- Controls Section -->
+            <div class="options-group">
+              <label class="options-label">🎮 Controles (Ratón y Portátil)</label>
+              <div class="options-ctrl-row">
+                <button id="btn-aim-mode" type="button" class="aim-mode-btn" style="width:100%; justify-content:center;" title="Alternar entre apuntar con el Ratón 360° o con Teclado 8-Dir">
+                  🎯 Apunte: <strong id="val-aim-mode">Ratón 360°</strong>
+                </button>
+              </div>
+              <div style="margin-top:8px;">
+                <label for="select-attack-key" style="display:block; font-size:0.78rem; color:#d8c8f0; margin-bottom:4px;">⌨️ Tecla de Ataque (Portátil / Mantener = Giro Miau)</label>
+                <select id="select-attack-key" class="options-select" style="padding:7px 10px; font-size:0.86rem;">
+                  <option value="KeyJ">J / K (Clásico)</option>
+                  <option value="KeyZ">Z / X (Arcade)</option>
+                  <option value="Enter">Enter (Portátil)</option>
+                  <option value="ShiftRight">Shift Derecho</option>
+                </select>
+              </div>
+              <ul class="controls-list options-controls-list">
+                <li>
+                  <span class="keycap-group"><kbd>WASD</kbd>/<kbd>↑↓←→</kbd></span>
+                  <span class="ctrl-desc">Mover y apuntar <strong>8 direcciones</strong></span>
+                </li>
+                <li>
+                  <span class="keycap-group"><kbd>ESPACIO</kbd></span>
+                  <span class="ctrl-desc">Saltar <small>(S+Espacio baja plat.)</small></span>
+                </li>
+                <li>
+                  <span class="keycap-group"><kbd class="kbd-accent">CLICK</kbd>/<kbd id="kbd-attack-key" class="kbd-accent">J</kbd></span>
+                  <span class="ctrl-desc"><strong>Batear</strong> (Mantener = Giro Miau)</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Sound & Beat Engine Section -->
+            <div class="options-group">
+              <label class="options-label">🔊 Sonido y Motor de Ritmo</label>
+              <div class="slider-row" style="margin-bottom:8px;">
+                <label for="slider-music-vol">🎵 Música</label>
+                <input id="slider-music-vol" type="range" min="0" max="100" value="85" />
+                <span id="val-music-vol" class="slider-val">85%</span>
+              </div>
+              <div class="slider-row" style="margin-bottom:12px;">
+                <label for="slider-sfx-vol">🏏 Efectos</label>
+                <input id="slider-sfx-vol" type="range" min="0" max="100" value="90" />
+                <span id="val-sfx-vol" class="slider-val">90%</span>
+              </div>
+
+              <label class="options-label" for="select-beat-tracker" style="font-size:0.86rem; margin-bottom:5px;">🥁 Motor de Beat Tracking (MP3)</label>
+              <select id="select-beat-tracker" class="options-select" style="padding:7px 10px; font-size:0.86rem;">
+                <option value="dsp" selected>⚡ DSP Ligero (Incluido · Web)</option>
+              </select>
+              <p id="options-tracker-hint" class="options-hint" style="margin-bottom:10px;">
+                Motor DSP clásico ligero (~100 ms): análisis 100% en navegador y sin descargar modelos pesados.
+              </p>
+
+              <div class="slider-row" style="margin-bottom:4px;">
+                <label for="slider-audio-offset" style="min-width:130px;">⏱️ Calibración</label>
+                <input id="slider-audio-offset" type="range" min="-150" max="150" step="5" value="0" />
+                <span id="val-audio-offset" class="slider-val" style="min-width:58px;">0 ms</span>
+              </div>
+              <p class="options-hint">
+                Auto-calibración por motor activa. Ajusta solo si usas Bluetooth o TV.
+              </p>
+            </div>
+          </div>
+
+          <div class="modal-actions-row" style="margin-top:14px;">
+            <button id="btn-reset-offset" type="button" class="arcade-btn btn-yellow" style="padding:10px 14px; font-size:0.88rem;">
+              ↺ RESET CALIBRACIÓN (0 ms)
+            </button>
+            <button id="btn-close-options" type="button" class="arcade-btn btn-cyan btn-lg">
+              ✓ GUARDAR Y CERRAR
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Non-blocking Arcade Toast Container -->
+      <div id="ui-toast-container" class="toast-container" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

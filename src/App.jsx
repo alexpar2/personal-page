@@ -160,6 +160,20 @@ function App() {
                       />
                     </div>
                   )}
+                  {project.playUrl && (
+                    <a className="media media-game" href={project.playUrl} aria-label={`Play ${project.title} in browser`}>
+                      <span className="game-banner">
+                        <span className="game-banner-kicker">Playable browser demo · DSP engine</span>
+                        <span className="game-banner-title">
+                          <span className="game-word-beat">BEAT</span>{' '}
+                          <span className="game-word-bonk">BONK!</span>
+                        </span>
+                        <span className="game-banner-cta">
+                          <Icon name="arrowUpRight" size={16} /> Play now
+                        </span>
+                      </span>
+                    </a>
+                  )}
                   <div className="project-body">
                     <p className="meta">{project.subtitle}</p>
                     <h3>{project.title}</h3>
@@ -169,6 +183,13 @@ function App() {
                         <li key={tag} className="chip">{tag}</li>
                       ))}
                     </ul>
+                    {project.playUrl && (
+                      <div className="project-actions">
+                        <a href={project.playUrl} className="btn btn-primary btn-small">
+                          Play demo <Icon name="arrowUpRight" size={15} />
+                        </a>
+                      </div>
+                    )}
                   </div>
                 </article>
               ))}
