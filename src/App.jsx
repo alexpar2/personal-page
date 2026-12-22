@@ -149,16 +149,33 @@ function App() {
                 <article key={project.title} className="card project" data-reveal>
                   {project.youtubeId && <YouTubeEmbed id={project.youtubeId} title={`${project.title} demo video`} />}
                   {project.image && (
-                    <div className="media media-image">
-                      <img
-                        src={project.image.src}
-                        alt={project.image.alt}
-                        width={project.image.width}
-                        height={project.image.height}
-                        loading="lazy"
-                        decoding="async"
-                      />
-                    </div>
+                    project.cta?.external ? (
+                      <ExternalLink
+                        href={project.cta.href}
+                        className={`media media-image${project.image.cover ? ' media-image-cover' : ''}`}
+                        aria-label={`${project.title} — ${project.cta.label}`}
+                      >
+                        <img
+                          src={project.image.src}
+                          alt={project.image.alt}
+                          width={project.image.width}
+                          height={project.image.height}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </ExternalLink>
+                    ) : (
+                      <div className={`media media-image${project.image.cover ? ' media-image-cover' : ''}`}>
+                        <img
+                          src={project.image.src}
+                          alt={project.image.alt}
+                          width={project.image.width}
+                          height={project.image.height}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </div>
+                    )
                   )}
                   {project.playUrl && (
                     <a className="media media-game" href={project.playUrl} aria-label={`Play ${project.title} in browser`}>
@@ -188,6 +205,19 @@ function App() {
                         <a href={project.playUrl} className="btn btn-primary btn-small">
                           Play demo <Icon name="arrowUpRight" size={15} />
                         </a>
+                      </div>
+                    )}
+                    {project.cta && (
+                      <div className="project-actions">
+                        {project.cta.external ? (
+                          <ExternalLink href={project.cta.href} className="btn btn-primary btn-small">
+                            {project.cta.label} <Icon name="arrowUpRight" size={15} />
+                          </ExternalLink>
+                        ) : (
+                          <a href={project.cta.href} className="btn btn-primary btn-small">
+                            {project.cta.label} <Icon name="arrowUpRight" size={15} />
+                          </a>
+                        )}
                       </div>
                     )}
                   </div>
