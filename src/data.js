@@ -1,12 +1,31 @@
 export const profile = {
   name: 'Alejandro Pérez Argüello',
-  role: 'Data Scientist and Computer Engineer',
+  role: 'AI Researcher, Data Scientist & Computer Engineer',
   location: 'Granada, Spain',
   intro:
-    "Hello! I'm Alex, a passionate data scientist and computer engineer with a strong background in full-stack development, AI, and data engineering. I have experience working in the cybersecurity industry and a proven track record of developing innovative solutions to complex problems. I'm always eager to learn new technologies and take on challenging projects that allow me to grow both personally and professionally.",
+    "Hello! I'm Alex, a computer engineer and data scientist with a Master's degree in Data Science and Computer Engineering. I currently work in AI research at the University of Granada while pursuing a PhD in Computer Science. With a background spanning AI, data engineering, full-stack development, and cybersecurity, I enjoy building innovative solutions to complex problems and taking on challenging projects.",
 };
 
 export const projects = [
+  {
+    title: 'ChatWrapped',
+    subtitle: 'Personal project · 2026',
+    description:
+      'An Android app evolved from WhatsApp Analyzer that transforms exported WhatsApp chats into a Wrapped-style interactive presentation with awards, trivia, rankings, charts, and a group dictionary. Built with Flutter and Dart, 100% private and on-device with no ads, accounts, or internet permission.',
+    tags: ['Flutter', 'Dart', 'Android', 'Data visualization'],
+    image: {
+      src: '/chatwrapped.png',
+      alt: 'ChatWrapped Android app promotional graphic showcasing awards, rankings, and group dictionary cards',
+      width: 1024,
+      height: 500,
+      cover: true,
+    },
+    cta: {
+      label: 'Get on Google Play',
+      href: 'https://play.google.com/store/apps/details?id=com.alexpar.chatwrapped',
+      external: true,
+    },
+  },
   {
     title: 'BEAT BONK!',
     subtitle: 'Personal project · 2026',
@@ -27,7 +46,7 @@ export const projects = [
     title: 'WhatsApp Analyzer',
     subtitle: 'Personal project · Jul. 2025',
     description:
-      'A tool that transforms a WhatsApp chat export into an interactive visualization that tracks all types of statistics about the users and their conversations. Built with Python (Pandas/NLTK), it generates interactive HTML reports. Currently working on turning it into a mobile app.',
+      'A tool that transforms a WhatsApp chat export into an interactive visualization that tracks all types of statistics about the users and their conversations. Built with Python (Pandas/NLTK), it generates interactive HTML reports. Later evolved into the ChatWrapped Android app.',
     tags: ['Python', 'Pandas', 'NLTK', 'Data visualization'],
     image: {
       src: '/whatsapp-analyzer.webp',
@@ -39,6 +58,17 @@ export const projects = [
 ];
 
 export const experience = [
+  {
+    title: 'AI Researcher',
+    org: 'University of Granada (UGR)',
+    orgUrl: 'https://www.ugr.es/',
+    place: 'Granada, Spain',
+    dates: '2026 – Present',
+    points: [
+      'Conducting research in Artificial Intelligence at the University of Granada.',
+      'Combining AI research work with doctoral studies in Computer Science.',
+    ],
+  },
   {
     title: 'Software Engineering + Data Engineering Intern',
     org: 'Constella Intelligence',
@@ -54,10 +84,16 @@ export const experience = [
 
 export const education = [
   {
+    title: 'PhD in Computer Science',
+    org: 'University of Granada',
+    dates: '2026 – Present',
+    points: ['Pursuing a doctorate in Computer Science alongside AI research work at UGR.'],
+  },
+  {
     title: 'Master in Data Science and Computer Engineering',
     org: 'University of Granada',
-    dates: 'Expected Jun. 2026',
-    points: ['Thesis (ongoing): textual and contextual credibility analysis in Reddit using Machine Learning.'],
+    dates: 'Jun. 2026',
+    points: ['Thesis: textual and contextual credibility analysis in Reddit using Machine Learning.'],
   },
   {
     title: 'B.S. in Computer Science, Software Engineering and Information Systems',
@@ -101,11 +137,11 @@ export const skills = [
 ];
 
 export const techStack = [
-  { title: 'Programming languages', items: ['Python', 'R', 'C++', 'Java', 'Bash scripting'] },
+  { title: 'Programming languages', items: ['Python', 'R', 'C++', 'Java', 'Dart', 'Bash scripting'] },
   { title: 'Databases', items: ['SQL', 'Oracle', 'MongoDB'] },
   {
     title: 'Frameworks & libraries',
-    items: ['Agentic programming', 'scikit-learn', 'XGBoost', 'PyTorch', 'NumPy', 'pandas', 'Matplotlib', 'React', 'Flask', 'FastAPI', 'Node.js'],
+    items: ['Agentic programming', 'scikit-learn', 'XGBoost', 'PyTorch', 'NumPy', 'pandas', 'Matplotlib', 'React', 'Flutter', 'Flask', 'FastAPI', 'Node.js'],
   },
   { title: 'Others', items: ['Git & GitHub', 'Docker', 'Linux', 'Gephi'] },
 ];
@@ -120,12 +156,12 @@ export const languages = [
 
 export const facts = [
   { label: 'Based in', value: 'Granada, Spain' },
-  { label: 'Studying', value: 'MSc Data Science, UGR (2026)' },
-  { label: 'Researching', value: 'Credibility analysis on Reddit' },
-  { label: 'Previously', value: 'Constella Intelligence' },
+  { label: 'Working', value: 'AI Research · UGR' },
+  { label: 'Studying', value: 'PhD in Computer Science, UGR' },
+  { label: 'Education', value: 'MSc Data Science, UGR (2026)' },
 ];
 
-export const email = 'alex.prza@gmail.com';
+export const email = 'alexcodeprojects@gmail.com';
 export const cvUrl = '/documents/Resume_2026.pdf';
 
 export const links = [
