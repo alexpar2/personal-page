@@ -35,6 +35,24 @@ export const projects = [
     playUrl: '/beat-bonk/',
   },
   {
+    title: 'Reddit Engagement & NLP',
+    subtitle: "Master's Thesis · Jun. 2026",
+    description:
+      "Master's thesis investigating the linguistic and contextual drivers of user engagement across Reddit communities. Combines stylometry, affective lexicons (VADER, NRC-VAD v2), and Transformer emotion classification (DistilRoBERTa) with Lasso and LightGBM regression models across 80k+ posts and comments.",
+    tags: ['Python', 'NLP', 'DistilRoBERTa', 'LightGBM', 'Lasso', 'PRAW'],
+    paperBanner: {
+      kicker: "Master's Thesis · UGR · 2026",
+      title: 'Social Media Engagement & NLP',
+      meta: 'DistilRoBERTa · NRC-VAD · LightGBM · Lasso',
+    },
+    cta: {
+      label: 'Read thesis (PDF)',
+      href: '/documents/TFM_Reddit_Engagement_NLP.pdf',
+      external: true,
+      icon: 'pdf',
+    },
+  },
+  {
     title: 'News Analyzer',
     subtitle: "Bachelor's Final Thesis · Jun. 2025",
     description:
@@ -65,8 +83,9 @@ export const experience = [
     place: 'Granada, Spain',
     dates: '2026 – Present',
     points: [
-      'Conducting research in Artificial Intelligence at the University of Granada.',
-      'Combining AI research work with doctoral studies in Computer Science.',
+      'Designing and benchmarking neural network architectures and Large Language Models (including domain-specific Transformers such as BERT and PubMedBERT) to build an automated Biomedical Triangle labeler for biomedical literature.',
+      'Modeling translational science papers as continuous probability distributions across the Human, Animal, and Molecular/Cellular spectrum directly from titles and abstracts, overcoming the months-long lag of manual MeSH indexing.',
+      "Running large-scale GPU training, compositional regression evaluation (KL divergence, MAE, RMSE), and pipeline optimization on UGR's DaSci cluster while pursuing a PhD in Computer Science.",
     ],
   },
   {
@@ -87,13 +106,13 @@ export const education = [
     title: 'PhD in Computer Science',
     org: 'University of Granada',
     dates: '2026 – Present',
-    points: ['Pursuing a doctorate in Computer Science alongside AI research work at UGR.'],
+    points: ['Pursuing a doctorate in Computer Science alongside AI research work on automated biomedical literature labeling at UGR.'],
   },
   {
     title: 'Master in Data Science and Computer Engineering',
     org: 'University of Granada',
     dates: 'Jun. 2026',
-    points: ['Thesis: textual and contextual credibility analysis in Reddit using Machine Learning.'],
+    points: ['Thesis: Social media data analysis using NLP techniques focused on engagement across Reddit communities.'],
   },
   {
     title: 'B.S. in Computer Science, Software Engineering and Information Systems',
@@ -141,7 +160,7 @@ export const techStack = [
   { title: 'Databases', items: ['SQL', 'Oracle', 'MongoDB'] },
   {
     title: 'Frameworks & libraries',
-    items: ['Agentic programming', 'scikit-learn', 'XGBoost', 'PyTorch', 'NumPy', 'pandas', 'Matplotlib', 'React', 'Flutter', 'Flask', 'FastAPI', 'Node.js'],
+    items: ['Agentic programming', 'Transformers', 'scikit-learn', 'XGBoost', 'LightGBM', 'PyTorch', 'NumPy', 'pandas', 'Matplotlib', 'React', 'Flutter', 'Flask', 'FastAPI', 'Node.js'],
   },
   { title: 'Others', items: ['Git & GitHub', 'Docker', 'Linux', 'Gephi'] },
 ];

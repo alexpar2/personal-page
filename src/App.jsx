@@ -191,6 +191,22 @@ function App() {
                       </span>
                     </a>
                   )}
+                  {project.paperBanner && project.cta && (
+                    <ExternalLink
+                      href={project.cta.href}
+                      className="media media-paper"
+                      aria-label={`${project.title} — ${project.cta.label}`}
+                    >
+                      <span className="paper-banner">
+                        <span className="paper-banner-kicker">{project.paperBanner.kicker}</span>
+                        <span className="paper-banner-title">{project.paperBanner.title}</span>
+                        <span className="paper-banner-meta">{project.paperBanner.meta}</span>
+                        <span className="paper-banner-cta">
+                          <Icon name="pdf" size={15} /> Read PDF <Icon name="arrowUpRight" size={14} />
+                        </span>
+                      </span>
+                    </ExternalLink>
+                  )}
                   <div className="project-body">
                     <p className="meta">{project.subtitle}</p>
                     <h3>{project.title}</h3>
@@ -211,10 +227,12 @@ function App() {
                       <div className="project-actions">
                         {project.cta.external ? (
                           <ExternalLink href={project.cta.href} className="btn btn-primary btn-small">
+                            {project.cta.icon && <Icon name={project.cta.icon} size={15} />}
                             {project.cta.label} <Icon name="arrowUpRight" size={15} />
                           </ExternalLink>
                         ) : (
                           <a href={project.cta.href} className="btn btn-primary btn-small">
+                            {project.cta.icon && <Icon name={project.cta.icon} size={15} />}
                             {project.cta.label} <Icon name="arrowUpRight" size={15} />
                           </a>
                         )}
