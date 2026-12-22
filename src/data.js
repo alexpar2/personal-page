@@ -8,6 +8,14 @@ export const profile = {
 
 export const projects = [
   {
+    title: 'BEAT BONK!',
+    subtitle: 'Personal project · 2026',
+    description:
+      'A pop-neon 2D rhythm platformer and beat-em-up built with zero-dependency HTML5 Canvas and the Web Audio API. Upload any MP3 (or play the built-in synth demo and interactive tutorial) and a client-side DSP analyzer generates a deterministic, beat-synced level in your browser.',
+    tags: ['JavaScript', 'HTML5 Canvas', 'Web Audio API', 'DSP'],
+    playUrl: '/beat-bonk/',
+  },
+  {
     title: 'News Analyzer',
     subtitle: "Bachelor's Final Thesis · Jun. 2025",
     description:
